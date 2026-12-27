@@ -36,6 +36,7 @@ const quizRoutes = require('./routes/quizRoutes');
 const performanceRoutes = require('./routes/performanceRoutes');
 const revisionRoutes = require('./routes/revisionRoutes');
 const pyqRoutes = require('./routes/pyqRoutes');
+const pyqService = require('./services/pyqService');
 
 // Import Controllers for Android User API compatibility
 const performanceController = require('./controllers/performanceController');
@@ -114,6 +115,15 @@ async function startServer() {
     console.log(`🍃 MongoDB Atlas Status: ${getIsConnected() ? 'CONNECTED' : 'LOCAL FALLBACK ACTIVE'}`);
     console.log(`======================================================\n`);
   });
+
+  // Download and prepare PYQ PDFs after the backend starts
+  pyqService.downloadAndExtractPyq()
+      .then((result) => {
+          console.log(`[PYQ] Setup completed: ${result.pdfCount} PDFs ready.`);
+      })
+      .catch((error) => {
+          console.error('[PYQ] Automatic setup failed:', error.message);
+      });
 
   server.on('error', (e) => {
     if (e.code === 'EADDRINUSE') {

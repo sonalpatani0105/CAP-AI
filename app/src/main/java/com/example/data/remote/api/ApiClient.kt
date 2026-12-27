@@ -18,7 +18,8 @@ object ApiClient {
 
     // ADB Reverse host for local backend on port 5000 (for physical devices)
     // Note: If using Android Emulator, change this to "http://10.0.2.2:5000/"
-    const val BASE_URL = "http://127.0.0.1:5000/"
+//    const val BASE_URL = "http://127.0.0.1:5000/"
+    const val BASE_URL = "https://cap-ai-backend.onrender.com/"
     @Volatile
     private var instance: CapApiService? = null
 
