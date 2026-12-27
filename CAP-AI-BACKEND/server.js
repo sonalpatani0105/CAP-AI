@@ -10,7 +10,7 @@ dotenv.config({ path: path.join(__dirname, '..', '.env') });
 const { connectDB, getIsConnected } = require('./config/database');
 
 const app = express();
-const PORT = process.env.CAP_PORT || 5000;
+const PORT = process.env.PORT || process.env.CAP_PORT || 5000;
 const HOST = process.env.HOST || '0.0.0.0';
 
 // Middleware
